@@ -1,0 +1,21 @@
+Explanation:
+1. In the wrong way, the scaler calculated the mean and std using all rows, including validation and test.
+2. So information from the 'unseen' data leaked into training before the model was evaluated.
+3. In the right way, the scaler learns only from train and then just applies the same numbers to validation and test.
+4. Here the scores are almost the same, but in real projects leakage can make results look better than they really are.
+
+ supervised vs unsupervised + ML workflow :
+Part 5: Supervised or unsupervised
+Spam detection          -> Supervised (we have labels: spam / not spam)
+Customer segmentation   -> Unsupervised (no labels, we group similar customers)
+House price prediction  -> Supervised (we have the real prices as labels)
+Anomaly detection       -> Unsupervised (usually no labels, we find unusual points)
+
+ML workflow in 7 steps:
+1. Define the problem
+2. Collect the data
+3. Clean and explore the data
+4. Split into train, validation and test
+5. Prepare features and train models
+6. Evaluate and tune using validation / cross-validation
+7. Test once on the test set and deploy
