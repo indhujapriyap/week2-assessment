@@ -129,15 +129,26 @@ for i in range(5):
 
 
 # ================= Part 3: top 5 important features =================
+
 feature_names = preprocessor.get_feature_names_out()
 
+# Random Forest
+forest = rf_pipe.named_steps["model"]
+rf_numbers = forest.feature_importances_
+rf_imp = pd.Series(rf_numbers, index=feature_names)
+rf_top5 = rf_imp.sort_values(ascending=False).head(5)
+
 print("\nPart 3: Top 5 features - Random Forest")
-rf_imp = pd.Series(rf_pipe.named_steps["model"].feature_importances_, index=feature_names)
-print(rf_imp.sort_values(ascending=False).head(5).round(3))
+print(rf_top5.round(3))
+
+# XGBoost
+xgb_model = xgb_pipe.named_steps["model"]
+xgb_numbers = xgb_model.feature_importances_
+xgb_imp = pd.Series(xgb_numbers, index=feature_names)
+xgb_top5 = xgb_imp.sort_values(ascending=False).head(5)
 
 print("\nTop 5 features - XGBoost")
-xgb_imp = pd.Series(xgb_pipe.named_steps["model"].feature_importances_, index=feature_names)
-print(xgb_imp.sort_values(ascending=False).head(5).round(3))
+print(xgb_top5.round(3))
 
 
 # ================= Part 4: predict the loan amount =================
