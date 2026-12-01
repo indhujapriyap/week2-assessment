@@ -128,7 +128,7 @@ for i in range(5):
     print("P(default) =", round(proba[i][1], 3), "-> predict =", pred[i])
 
 
-# ================= Part 3: top 5 important features =================
+#  Part 3: top 5 important features 
 
 feature_names = preprocessor.get_feature_names_out()
 
@@ -151,7 +151,7 @@ print("\nTop 5 features - XGBoost")
 print(xgb_top5.round(3))
 
 
-# ================= Part 4: predict the loan amount =================
+#  Part 4: predict the loan amount 
 print("\nPart 4: Predict loan amount with Linear, Ridge and Lasso")
 
 # number columns only (loan_amnt is the answer now, income_to_loan uses it, so both are left out)
@@ -184,7 +184,7 @@ print(coef_table.round(1))
 print("Lasso zero coefficients:", (coef_table["Lasso"] == 0).sum())
 
 
-# ================= Part 5: K-Means customer segments =================
+#  Part 5: K-Means customer segments 
 print("\nPart 5: K-Means on log_income, loan_amnt, int_rate")
 km_cols = ["log_income", "loan_amnt", "int_rate"]
 km_data = StandardScaler().fit_transform(X_train[km_cols])
@@ -231,7 +231,7 @@ print("Segment 1: high income, big loans, highest interest")
 print("Segment 2: middle income, small loans, low interest (safest)")
 
 
-# ================= Results table =================
+#  Results table 
 print("\nResults table")
 print("Model                        | Validation score")
 for name, score in results:

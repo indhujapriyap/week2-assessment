@@ -111,7 +111,7 @@ models = [["Logistic Regression", log_pipe],
           ["XGBoost", xgb_pipe]]
 
 
-# ================= Part 1: metrics for every classifier =================
+#  Part 1: metrics for every classifier 
 print("Part 1: Metrics on the validation set")
 for name, model in models:
     pred = model.predict(X_val)
@@ -125,7 +125,7 @@ for name, model in models:
 
 
 
-# ================= Part 2: ROC curves of 3 models =================
+#  Part 2: ROC curves of 3 models 
 print("\nPart 2: ROC-AUC on the validation set")
 plt.figure(figsize=(6, 5))
 
@@ -147,7 +147,7 @@ plt.savefig("task4/roc_curves.png")
 plt.show()
 
 
-# ================= Part 3: tuning =================
+#  Part 3: tuning 
 print("\nPart 3: Hyperparameter tuning")
 
 # GridSearchCV on Random Forest (3 parameters)
@@ -194,7 +194,7 @@ else:
 print("Best model:", best_name)
 
 
-# ================= Part 4: threshold for at least 75% recall =================
+# Part 4: threshold for at least 75% recall 
 print("\nPart 4: Choosing a threshold (best model, validation set)")
 val_proba = best_model.predict_proba(X_val)[:, 1]
 
@@ -211,7 +211,7 @@ print("Recall at this threshold:", round(recall_score(y_val, pred), 3))
 print("Precision at this threshold:", round(precision_score(y_val, pred), 3))
 
 
-# ================= Part 5: regression metrics vs baseline =================
+#  Part 5: regression metrics vs baseline 
 print("\nPart 5: Regression (predict loan amount) vs mean baseline")
 reg_cols = ["term", "int_rate", "annual_inc", "dti", "revol_util",
             "issue_month", "issue_year", "log_income"]
@@ -236,7 +236,7 @@ print("Mean baseline     -> MAE:", round(mean_absolute_error(y_true, baseline_pr
       " R2:", round(r2_score(y_true, baseline_pred), 3))
 
 
-# ================= Part 6: final test (only once!) =================
+#  Part 6: final test (only once!) 
 print("\nPart 6: Final evaluation on the TEST set")
 test_proba = best_model.predict_proba(X_test)[:, 1]
 test_pred = (test_proba >= chosen_threshold).astype(int)
